@@ -1,0 +1,34 @@
+# Icarus Verilog simulation output
+build/
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# Vivado / XSIM generated files
+.Xil/
+xsim.dir/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.wcfg
+*.bit
+*.ltx
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vs/
+.vscode/

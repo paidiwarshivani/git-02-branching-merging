@@ -1,0 +1,3 @@
+# Keep text as LF so a Windows clone and a Linux clone do not
+# fight over CRLF during merges.
+* text=auto eol=lf
