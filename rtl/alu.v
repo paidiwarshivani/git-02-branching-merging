@@ -3,12 +3,15 @@
 
 // 8-bit combinational ALU.
 //
-// Opcode map in this revision:
+// Opcode map (v0.1):
 //   3'b000 ADD    result = a + b, carry = carry out
 //   3'b001 SUB    result = a - b, carry = borrow
+//   3'b010 AND    result = a & b, carry = 0
+//   3'b011 OR     result = a | b, carry = 0
 //   any other     result = 0,     carry = 0
 //
 // zero is 1 when result is 0.
+// Opcodes 3'b100, 3'b101, 3'b110, and 3'b111 are reserved.
 
 module alu (
     input  wire [7:0] a,
@@ -33,6 +36,15 @@ module alu (
                 result = wide[7:0];
                 carry = wide[8];
             end
+            3'b010: begin // AND
+                result = a & b;
+                carry = 1'b0;
+            end
+            3'b011: begin // OR
+                result = a | b;
+                carry = 1'b0;
+            end
+            // reserved: 3'b100, 3'b101, 3'b110, 3'b111
             default: begin
                 result = 8'h00;
                 carry = 1'b0;
