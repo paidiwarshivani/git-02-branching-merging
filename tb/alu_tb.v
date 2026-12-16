@@ -54,6 +54,23 @@ module alu_tb;
         op = 3'b001; a = 8'h01; b = 8'h02; check(8'hFF, 1'b1);
         op = 3'b001; a = 8'h00; b = 8'h00; check(8'h00, 1'b0);
 
+        // AND
+        op = 3'b010; a = 8'hF0; b = 8'h0F; check(8'h00, 1'b0);
+        op = 3'b010; a = 8'hFF; b = 8'h0F; check(8'h0F, 1'b0);
+
+        // OR
+        op = 3'b011; a = 8'hF0; b = 8'h0F; check(8'hFF, 1'b0);
+        op = 3'b011; a = 8'h00; b = 8'h00; check(8'h00, 1'b0);
+
+        // Reserved opcode: result and carry stay at zero.
+        op = 3'b111; a = 8'hAA; b = 8'h55; check(8'h00, 1'b0);
+
+        // <xor-tests>
+        // </xor-tests>
+
+        // <shift-tests>
+        // </shift-tests>
+
         if (errors == 0) begin
             $display("ALL TESTS PASSED");
             $finish;
