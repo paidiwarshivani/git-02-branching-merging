@@ -65,8 +65,10 @@ module alu_tb;
         // Reserved opcode: result and carry stay at zero.
         op = 3'b111; a = 8'hAA; b = 8'h55; check(8'h00, 1'b0);
 
-        // <xor-tests>
-        // </xor-tests>
+        // XOR (opcode 3'b100), added on feature/add-xor
+        op = 3'b100; a = 8'hF0; b = 8'h0F; check(8'hFF, 1'b0);
+        op = 3'b100; a = 8'hFF; b = 8'hFF; check(8'h00, 1'b0);
+        op = 3'b100; a = 8'hAA; b = 8'h55; check(8'hFF, 1'b0);
 
         // <shift-tests>
         // </shift-tests>

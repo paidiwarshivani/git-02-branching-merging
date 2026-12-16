@@ -8,10 +8,11 @@
 //   3'b001 SUB    result = a - b, carry = borrow
 //   3'b010 AND    result = a & b, carry = 0
 //   3'b011 OR     result = a | b, carry = 0
+//   3'b100 XOR    result = a ^ b, carry = 0
 //   any other     result = 0,     carry = 0
 //
 // zero is 1 when result is 0.
-// Opcodes 3'b100, 3'b101, 3'b110, and 3'b111 are reserved.
+// Opcodes 3'b101, 3'b110, and 3'b111 are reserved.
 
 module alu (
     input  wire [7:0] a,
@@ -44,7 +45,11 @@ module alu (
                 result = a | b;
                 carry = 1'b0;
             end
-            // reserved: 3'b100, 3'b101, 3'b110, 3'b111
+            3'b100: begin // XOR
+                result = a ^ b;
+                carry = 1'b0;
+            end
+            // reserved: 3'b101, 3'b110, 3'b111
             default: begin
                 result = 8'h00;
                 carry = 1'b0;
