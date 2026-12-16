@@ -68,8 +68,12 @@ module alu_tb;
         // <xor-tests>
         // </xor-tests>
 
-        // <shift-tests>
-        // </shift-tests>
+        // SHL (opcode 3'b100) and SHR (opcode 3'b101), added on feature/add-shift.
+        // b is ignored. carry is the bit that shifts out.
+        op = 3'b100; a = 8'h01; b = 8'h00; check(8'h02, 1'b0);
+        op = 3'b100; a = 8'h80; b = 8'h00; check(8'h00, 1'b1);
+        op = 3'b101; a = 8'h02; b = 8'h00; check(8'h01, 1'b0);
+        op = 3'b101; a = 8'h01; b = 8'h00; check(8'h00, 1'b1);
 
         if (errors == 0) begin
             $display("ALL TESTS PASSED");
